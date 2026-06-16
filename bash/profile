@@ -25,7 +25,7 @@ export PATH="$PATH:/usr/local/go/bin"
 #export PATH="$PATH:/usr/local/opt/openjdk/bin"
 
 export CDPATH="$CDPATH:$XDG_CONFIG_HOME"
-export CDPATH="$CDPATH:~/devspace"
+export CDPATH="$CDPATH:~/workspaces"
 export CDPATH="$CDPATH:~"
 
 _have() {

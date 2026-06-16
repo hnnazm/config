@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 SESSION="nfp-job"
-ROOT="$HOME/devspace/nfp-job/develop"
+ROOT="$HOME/workspaces/nfp-job/develop"
 
 if tmux has-session -t "=$SESSION" 2>/dev/null; then
   tmux switch-client -t "=$SESSION"
