@@ -195,7 +195,6 @@ require("lazy").setup({
         "pylsp",
         "yamlls",
         "gitlab_ci_ls",
-        "jdtls",
       })
     end,
   },
@@ -318,10 +317,6 @@ require("lazy").setup({
       }
     end
   },
-  -- nvim-java — disabled to validate native jdtls (installed via mason ensure_installed
-  -- above, auto-enabled by mason-lspconfig). Re-enable if native jdtls is insufficient
-  -- (nvim-java adds lombok, debug/test runners, and Spring tooling).
-  --[[
   {
     "nvim-java/nvim-java",
     config = function()
@@ -329,7 +324,6 @@ require("lazy").setup({
       vim.lsp.enable('jdtls')
     end,
   },
-  --]]
   {
     "nvim-treesitter/nvim-treesitter-context",
     dependencies = { "nvim-treesitter/nvim-treesitter" },
