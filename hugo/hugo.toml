@@ -6,6 +6,9 @@ theme = "hugo-book"
 [params]
   BookSection = "*"
 
+[security]
+  allowContent = ['text/html', 'text/plain', 'text/markdown']
+
 [[module.mounts]]
   source = "content"
   target = "content"
