@@ -57,6 +57,7 @@ scripts=(
   "${BASHDOTDIR}/scripts/neovim"
   "${BASHDOTDIR}/scripts/gitlab"
   "${BASHDOTDIR}/scripts/hugo"
+  "${BASHDOTDIR}/scripts/pi"
 )
 
 for file in "${scripts[@]}"; do
