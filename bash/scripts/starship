@@ -6,4 +6,13 @@ fi
 
 export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
 
+_set_title() { printf '\033]0;%s\007' "${PWD##*/}"; }
+starship_precmd_user_func="_set_title"
+
+_set_cmd_title() {
+  [[ "$BASH_COMMAND" == _set_title ]] && return
+  printf '\033]0;%s\007' "${BASH_COMMAND%% *}"
+}
+trap '_set_cmd_title' DEBUG
+
 eval "$(starship init bash)"

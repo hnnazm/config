@@ -14,6 +14,8 @@ end
 
 vim.opt.rtp:prepend(lazypath)
 
+vim.opt.title = true
+
 vim.api.nvim_create_autocmd("FileType", {
   callback = function()
     if pcall(vim.treesitter.start) then
