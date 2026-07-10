@@ -1,6 +1,8 @@
 font-family = "JetBrains Mono"
-theme = "catppuccin-mocha.conf"
-title = " "
+theme = "catppuccin-latte.conf"
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor
 window-padding-x = 4
 window-padding-y = 4
 macos-titlebar-proxy-icon = hidden
