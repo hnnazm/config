@@ -51,7 +51,6 @@ require("lazy").setup({
   },
   {
     "ibhagwan/fzf-lua",
-    build = "./install --all",
     dependencies = {
       "nvim-tree/nvim-web-devicons",
     },
