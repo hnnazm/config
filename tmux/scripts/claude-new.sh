@@ -16,5 +16,5 @@ else
     -s "$SESSION" -c "$DIR")"
 fi
 
-tmux send-keys -t "$window" "claude" Enter
+tmux send-keys -t "$window" "exec claude" Enter
 tmux switch-client -t "$window"
