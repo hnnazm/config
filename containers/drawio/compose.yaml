@@ -1,0 +1,18 @@
+services:
+  drawio:
+    image: jgraph/drawio:latest
+    container_name: x-drawio
+    restart: unless-stopped
+    ports:
+      - "24680:8080"
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.drawio.rule=Host(`drawio.localhost`)"
+      - "traefik.http.routers.drawio.entrypoints=web"
+      - "traefik.http.services.drawio.loadbalancer.server.port=8080"
+
+networks:
+  proxy:
+    external: true

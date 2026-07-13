@@ -1,0 +1,29 @@
+services:
+  traefik:
+    image: traefik:v3.3
+    container_name: x-traefik
+    restart: unless-stopped
+    command:
+      - "--api.dashboard=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      # Default network Traefik uses to reach containers (they may be on several)
+      - "--providers.docker.network=proxy"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "80:80"
+    volumes:
+      # Read-only access to the Docker socket to watch container labels
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      # Expose the dashboard/api at http://traefik.localhost
+      - "traefik.http.routers.dashboard.rule=Host(`traefik.localhost`)"
+      - "traefik.http.routers.dashboard.entrypoints=web"
+      - "traefik.http.routers.dashboard.service=api@internal"
+
+networks:
+  proxy:
+    external: true
