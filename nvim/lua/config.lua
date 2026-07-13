@@ -145,7 +145,9 @@ require("lazy").setup({
             "python-lsp-server",
             "yaml-language-server",
             "gitlab-ci-ls",
-            "jdtls",
+            -- "jdtls",
+            "debugpy",
+            "js-debug-adapter",
           },
         },
       },
@@ -269,15 +271,24 @@ require("lazy").setup({
   --]]
   {
     "mfussenegger/nvim-dap",
+    keys = {
+      { "<Leader>db", function() require("dap").toggle_breakpoint() end,                          desc = "Toggle breakpoint" },
+      { "<Leader>dB", function() require("dap").set_breakpoint(vim.fn.input("Condition: ")) end, desc = "Conditional breakpoint" },
+      { "<Leader>dc", function() require("dap").continue() end,                                  desc = "Continue" },
+      { "<Leader>do", function() require("dap").step_over() end,                                 desc = "Step over" },
+      { "<Leader>di", function() require("dap").step_into() end,                                 desc = "Step into" },
+      { "<Leader>dO", function() require("dap").step_out() end,                                  desc = "Step out" },
+      { "<Leader>dl", function() require("dap").run_last() end,                                  desc = "Run last" },
+      { "<Leader>du", function() require("dap-view").toggle() end,                               desc = "Toggle DAP view" },
+      { "<Leader>dx", function() require("dap").terminate() end,                                 desc = "Terminate" },
+    },
     config = function()
       local dap = require("dap")
+
+      -- Go
       dap.adapters.delve = function(callback, config)
         if config.mode == 'remote' and config.request == 'attach' then
-          callback({
-            type = 'server',
-            host = config.host or '127.0.0.1',
-            port = config.port or '38697'
-          })
+          callback({ type = 'server', host = config.host or '127.0.0.1', port = config.port or '38697' })
         else
           callback({
             type = 'server',
@@ -291,32 +302,49 @@ require("lazy").setup({
         end
       end
 
-
-      -- https://github.com/go-delve/delve/blob/master/Documentation/usage/dlv_dap.md
       dap.configurations.go = {
-        {
-          type = "delve",
-          name = "Debug",
-          request = "launch",
-          program = "${file}"
-        },
-        {
-          type = "delve",
-          name = "Debug test", -- configuration for debugging test files
-          request = "launch",
-          mode = "test",
-          program = "${file}"
-        },
-        -- works with go.mod packages and sub packages
-        {
-          type = "delve",
-          name = "Debug test (go.mod)",
-          request = "launch",
-          mode = "test",
-          program = "./${relativeFileDirname}"
-        }
+        { type = "delve", name = "Debug",               request = "launch", program = "${file}" },
+        { type = "delve", name = "Debug test",          request = "launch", mode = "test", program = "${file}" },
+        { type = "delve", name = "Debug test (go.mod)", request = "launch", mode = "test", program = "./${relativeFileDirname}" },
       }
+
+      -- Python
+      dap.adapters.python = {
+        type = "executable",
+        command = vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/bin/python",
+        args = { "-m", "debugpy.adapter" },
+      }
+      dap.configurations.python = {
+        { type = "python", request = "launch", name = "Launch file", program = "${file}" },
+      }
+
+      -- JavaScript / TypeScript
+      dap.adapters["pwa-node"] = {
+        type = "server",
+        host = "localhost",
+        port = "${port}",
+        executable = {
+          command = "node",
+          args = { vim.fn.stdpath("data") .. "/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js", "${port}" },
+        },
+      }
+      local js_config = {
+        { type = "pwa-node", request = "launch", name = "Launch file", program = "${file}", cwd = "${workspaceFolder}" },
+        { type = "pwa-node", request = "attach", name = "Attach",      processId = require("dap.utils").pick_process, cwd = "${workspaceFolder}" },
+      }
+      dap.configurations.javascript      = js_config
+      dap.configurations.typescript      = js_config
+      dap.configurations.javascriptreact = js_config
+      dap.configurations.typescriptreact = js_config
     end
+  },
+  {
+    "igorlfs/nvim-dap-view",
+    dependencies = { "mfussenegger/nvim-dap" },
+    opts = {
+      auto_toggle = true,
+      virtual_text = { enabled = true },
+    },
   },
   {
     "nvim-java/nvim-java",
