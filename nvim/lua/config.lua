@@ -15,6 +15,8 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 vim.opt.title = true
+vim.opt.titlestring = "%t %m"
+vim.opt.titlelen = 70
 
 vim.api.nvim_create_autocmd("FileType", {
   callback = function()
