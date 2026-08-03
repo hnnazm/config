@@ -56,7 +56,6 @@ scripts=(
   "${BASHDOTDIR}/scripts/bitwarden"
   "${BASHDOTDIR}/scripts/neovim"
   "${BASHDOTDIR}/scripts/gitlab"
-  "${BASHDOTDIR}/scripts/hugo"
   "${BASHDOTDIR}/scripts/pi"
 )
 
