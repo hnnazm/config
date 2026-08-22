@@ -56,6 +56,41 @@ require("lazy").setup({
     end
   },
   {
+    "nvim-tree/nvim-tree.lua",
+    dependencies = {
+      "nvim-tree/nvim-web-devicons"
+    },
+    config = function()
+      vim.g.loaded_netrw       = 1
+      vim.g.loaded_netrwPlugin = 1
+
+      require("nvim-tree").setup({
+        sort = {
+          sorter = "case_sensitive",
+        },
+        view = {
+          side = "right",
+          width = 40,
+        },
+        renderer = {
+          group_empty = true,
+        },
+        filters = {
+          dotfiles = true,
+        },
+      })
+
+      local function open_nvim_tree()
+        require("nvim-tree.api").tree.open()
+      end
+
+      vim.api.nvim_create_autocmd({ "VimEnter" }, { callback = open_nvim_tree })
+    end,
+    keys = {
+      { "<Leader>f", "<Cmd> NvimTreeToggle<CR>", desc = "Open file tree" },
+    }
+  },
+  {
     "ibhagwan/fzf-lua",
     dependencies = {
       "nvim-tree/nvim-web-devicons",
@@ -207,74 +242,6 @@ require("lazy").setup({
       })
     end,
   },
-  --[[
-  {
-    "hrsh7th/nvim-cmp",
-    event = "InsertEnter",
-    dependencies = {
-      "hrsh7th/cmp-nvim-lsp",
-      "hrsh7th/cmp-buffer",
-      "hrsh7th/cmp-path",
-    },
-    config = function()
-      local cmp = require("cmp")
-
-      local kind_icons = {
-        Text = "",
-        Method = "󰆧",
-        Function = "󰊕",
-        Constructor = "",
-        Field = "󰇽",
-        Variable = "󰂡",
-        Class = "󰠱",
-        Interface = "",
-        Module = "",
-        Property = "󰜢",
-        Unit = "",
-        Value = "󰎠",
-        Enum = "",
-        Keyword = "󰌋",
-        Snippet = "",
-        Color = "󰏘",
-        File = "󰈙",
-        Reference = "",
-        Folder = "󰉋",
-        EnumMember = "",
-        Constant = "󰏿",
-        Struct = "",
-        Event = "",
-        Operator = "󰆕",
-        TypeParameter = "󰅲",
-      }
-
-      cmp.setup({
-        window = {
-          completion = cmp.config.window.bordered(),
-          documentation = cmp.config.window.bordered(),
-        },
-        formatting = {
-          fields = { "kind", "abbr" },
-          format = function(_, vim_item)
-            vim_item.kind = kind_icons[vim_item.kind] or ""
-            return vim_item
-          end,
-        },
-        mapping = cmp.mapping.preset.insert({
-          ["<C-b>"] = cmp.mapping.scroll_docs(-4),
-          ["<C-f>"] = cmp.mapping.scroll_docs(4),
-          ["<C-x><C-o>"] = cmp.mapping.complete(),
-          ["<C-e>"] = cmp.mapping.abort(),
-          ["<C-y>"] = cmp.mapping.confirm({ select = true }),
-        }),
-        sources = cmp.config.sources({
-          { name = "nvim_lsp" },
-          { name = "buffer" },
-          { name = "path" },
-        })
-      })
-    end,
-  },
-  --]]
   {
     "mfussenegger/nvim-dap",
     keys = {
@@ -397,7 +364,7 @@ require("lazy").setup({
       { "<leader>gu", function() require("gitsigns").undo_stage_hunk() end, desc = "Undo stage hunk" },
       { "<leader>gS", function() require("gitsigns").stage_buffer() end, desc = "Stage buffer" },
       { "<leader>gR", function() require("gitsigns").reset_buffer() end, desc = "Reset buffer" },
-      { "<leader>gb", function() require("gitsigns").blame_line({ full = true }) end, desc = "Blame line" },
+      { "<leader>gb", function() require("gitsigns").blame({ full = true }) end, desc = "Blame" },
       { "<leader>gd", function() require("gitsigns").diffthis() end, desc = "Diff against index" },
     },
   },

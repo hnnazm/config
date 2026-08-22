@@ -5,6 +5,12 @@
 #   nvimr 9317           # use exact port
 #   NVIMR_START_PORT=10000 NVIMR_END_PORT=10100 nvimr
 
+if ! _have nvim; then
+  return
+fi
+
+export EDITOR=nvim
+
 ADDR="${NVIMR_ADDR:-127.0.0.1}"
 START="${NVIMR_START_PORT:-9000}"
 END="${NVIMR_END_PORT:-9999}"
