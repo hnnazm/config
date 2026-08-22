@@ -1,5 +1,112 @@
 #!/usr/bin/env bash
 
-if [ -S "/Users/$(id -unr)/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock" ]; then
-  export SSH_AUTH_SOCK="/Users/$(id -unr)/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
+# Provided by the desktop app, independent of the CLI.
+_bw_ssh_agent="$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
+if [ -S "$_bw_ssh_agent" ]; then
+  export SSH_AUTH_SOCK="$_bw_ssh_agent"
 fi
+unset _bw_ssh_agent
+
+if ! _have bw; then
+  return
+fi
+
+_bw_cache="${XDG_CACHE_HOME:-$HOME/.cache}/bw-session"
+
+_bw_status() {
+  bw status 2>/dev/null | sed -n 's/.*"status":"\([^"]*\)".*/\1/p'
+}
+
+_bw_save() {
+  mkdir -p "${_bw_cache%/*}"
+  (umask 077; printf '%s' "$1" > "$_bw_cache")
+  export BW_SESSION="$1"
+}
+
+# Unlock on demand only. Unlocking at startup either prompts for the master
+# password in every new terminal, or prints "You are not logged in" when the
+# vault has no account.
+bwu() {
+  local session
+  # Adopt the key another shell unlocked with. No extra bw call to validate it:
+  # if it went stale, the status below just reports "locked" and we re-unlock.
+  [ -z "$BW_SESSION" ] && [ -s "$_bw_cache" ] && export BW_SESSION=$(< "$_bw_cache")
+
+  case "$(_bw_status)" in
+    unauthenticated)
+      echo "bitwarden: not logged in, run 'bw login' first" >&2
+      return 1
+      ;;
+    unlocked)
+      [ -n "$BW_SESSION" ] && return 0
+      ;;
+  esac
+  session=$(bw unlock --raw) || return 1
+  _bw_save "$session"
+}
+
+# Sign in and keep the session key, so bwp/bwl work right away instead of
+# asking for a second unlock. Args go to `bw login`: --sso [identifier],
+# --apikey, or an email address.
+bwi() {
+  local session
+  session=$(bw login "$@" --raw) || return 1
+  # --apikey authenticates but leaves the vault locked, so there is no key yet.
+  [ -n "$session" ] || { bwu; return; }
+  _bw_save "$session"
+}
+
+bwk() {
+  bw lock >/dev/null 2>&1
+  rm -f "$_bw_cache"
+  unset BW_SESSION
+}
+
+bwp() { bwu && bw get password "$@"; }
+bwl() { bwu && bw list items --search "$@"; }
+
+# Fuzzy-pick a login and copy a field to the clipboard. An optional argument
+# pre-filters server-side, so `bwf git` narrows before the picker opens.
+bwf() {
+  if ! _have fzf || ! _have jq; then
+    echo "bitwarden: bwf needs fzf and jq" >&2
+    return 1
+  fi
+  bwu || return 1
+
+  local -a filter=()
+  [ -n "$1" ] && filter=(--search "$1")
+
+  local items picked key line id name label secret
+  # type 1 is a login; cards and secure notes have no password to copy.
+  items=$(bw list items "${filter[@]}" |
+    jq -r '.[] | select(.type == 1) | [.id, .name, (.login.username // "-")] | @tsv') || return 1
+  if [ -z "$items" ]; then
+    echo "bitwarden: no logins match ${1:-anything}" >&2
+    return 1
+  fi
+
+  # Column 1 is the id, kept out of the display with --with-nth.
+  picked=$(printf '%s\n' "$items" |
+    fzf --reverse --height=50% --delimiter=$'\t' --with-nth=2.. \
+        --prompt='bw> ' --expect=ctrl-u,ctrl-t \
+        --header='enter: password   ctrl-u: username   ctrl-t: totp')
+  [ -n "$picked" ] || return 1
+
+  key=$(printf '%s\n' "$picked" | sed -n 1p)
+  line=$(printf '%s\n' "$picked" | sed -n 2p)
+  id=${line%%$'\t'*}
+  name=$(printf '%s' "$line" | cut -f2)
+
+  case "$key" in
+    ctrl-u) label=username; secret=$(bw get username "$id") ;;
+    ctrl-t) label=totp;     secret=$(bw get totp "$id") ;;
+    *)      label=password; secret=$(bw get password "$id") ;;
+  esac
+  [ -n "$secret" ] || return 1
+
+  printf '%s' "$secret" | pbcopy
+  echo "copied $label for '$name', clearing in 30s"
+
+  ( ( sleep 30; [ "$(pbpaste)" = "$secret" ] && printf '' | pbcopy ) >/dev/null 2>&1 & )
+}
