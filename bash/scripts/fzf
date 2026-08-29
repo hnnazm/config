@@ -9,7 +9,6 @@ export FZF_DEFAULT_OPTS='--bind ctrl-d:preview-down,ctrl-u:preview-up'
 eval "$(fzf --bash)"
 
 test -e "${XDG_CONFIG_HOME}/fzf/git/fzf-git.sh" && source "${XDG_CONFIG_HOME}/fzf/git/fzf-git.sh"
-test -e "${XDG_CONFIG_HOME}/fzf/docker/docker-fzf" && source "${XDG_CONFIG_HOME}/fzf/docker/docker-fzf"
 
 # fzf's stock `kill` completion (_fzf_proc_completion) is broken on macOS: plain
 # `kill <TAB>` dumps `ps` usage errors and hangs on a "Display all N

@@ -5,13 +5,13 @@ source "${XDG_CONFIG_HOME:-$HOME/.config}/bash/scripts/fzf" 2>/dev/null
 
 CONTAINERS_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/containers"
 
-if ! command -v docker-compose &>/dev/null; then
-  echo "Error: docker-compose is not installed." >&2
+if ! podman compose version &>/dev/null; then
+  echo "Error: podman compose is not available (install podman-compose)." >&2
   exit 1
 fi
 
-if ! docker-compose ls &>/dev/null; then
-  echo "Error: cannot reach the Docker daemon. Is colima running? (colima start)" >&2
+if ! podman compose ls &>/dev/null; then
+  echo "Error: cannot reach the podman machine. Is it running? (podman machine start)" >&2
   exit 1
 fi
 
@@ -31,7 +31,7 @@ list=""
 for name in "${containers[@]}"; do
   compose_file="$CONTAINERS_DIR/$name/compose.yaml"
   [[ ! -f "$compose_file" ]] && compose_file="$CONTAINERS_DIR/$name/compose.yml"
-  status=$(docker-compose -f "$compose_file" ps --services --filter "status=running" 2>/dev/null | wc -l | tr -d ' ')
+  status=$(podman compose -f "$compose_file" ps --services --filter "status=running" 2>/dev/null | wc -l | tr -d ' ')
   if [[ "$status" -gt 0 ]]; then
     label="$name  [running]"
   else
@@ -58,7 +58,7 @@ compose_file="$CONTAINERS_DIR/$name/compose.yaml"
 [[ ! -f "$compose_file" ]] && compose_file="$CONTAINERS_DIR/$name/compose.yml"
 
 echo "Starting $name..."
-if ! docker-compose -f "$compose_file" up -d; then
+if ! podman compose -f "$compose_file" up -d; then
   echo "Error: Failed to start $name." >&2
   exit 1
 fi

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+if ! _have podman; then
+  return
+fi
+
+# podman compose's docker-compose provider guesses the wrong API forwarding
+# socket path on macOS; point DOCKER_HOST at the real one so it connects.
+_podman_sock=$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}' 2>/dev/null)
+[[ -n "$_podman_sock" ]] && export DOCKER_HOST="unix://${_podman_sock}"
+unset _podman_sock
+
+alias p='podman'

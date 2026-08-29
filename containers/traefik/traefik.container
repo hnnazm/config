@@ -1,0 +1,25 @@
+[Unit]
+Description=Traefik reverse proxy
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+Image=docker.io/library/traefik:v3.3
+ContainerName=x-traefik
+UserNS=keep-id
+AddCapability=NET_BIND_SERVICE
+SecurityLabelDisable=true
+PublishPort=80:80
+Volume=/run/user/501/podman/podman.sock:/var/run/docker.sock:ro
+Network=proxy
+Exec=--api.dashboard=true --providers.docker=true --providers.docker.exposedbydefault=false --providers.docker.network=proxy --entrypoints.web.address=:80
+Label=traefik.enable=true
+Label=traefik.http.routers.dashboard.rule=Host(`traefik.localhost`)
+Label=traefik.http.routers.dashboard.entrypoints=web
+Label=traefik.http.routers.dashboard.service=api@internal
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

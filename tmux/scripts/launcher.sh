@@ -38,7 +38,7 @@ status=$(echo "$selected" | awk '{print $2}')
 if [[ "$status" == "running" || "$status" == "stopped" ]]; then
   compose_file="$CONTAINERS_DIR/$name/compose.yaml"
   [[ ! -f "$compose_file" ]] && compose_file="$CONTAINERS_DIR/$name/compose.yml"
-  docker-compose -f "$compose_file" up -d
+  podman compose -f "$compose_file" up -d
 else
   bash "$PROJECT_DIR/$name.sh"
 fi
