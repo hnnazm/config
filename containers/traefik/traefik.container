@@ -10,7 +10,7 @@ UserNS=keep-id
 AddCapability=NET_BIND_SERVICE
 SecurityLabelDisable=true
 PublishPort=80:80
-Volume=/run/user/501/podman/podman.sock:/var/run/docker.sock:ro
+Volume=%t/podman/podman.sock:/var/run/docker.sock:ro
 Network=proxy
 Exec=--api.dashboard=true --providers.docker=true --providers.docker.exposedbydefault=false --providers.docker.network=proxy --entrypoints.web.address=:80
 Label=traefik.enable=true
