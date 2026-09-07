@@ -9,7 +9,7 @@ CONTAINERS_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/containers"
 PROJECTS="(echo 'NAME'; ls '$PROJECT_DIR'/*.sh 2>/dev/null | xargs -I{} basename {} .sh) | column -t -s'|'"
 CONTAINERS="'${XDG_CONFIG_HOME:-$HOME/.config}/tmux/scripts/container-list.sh' | column -t -s'|'"
 
-selected=$(eval "$PROJECTS" 2>/dev/null | fzf \
+selected=$(eval "$PROJECTS" 2>/dev/null | fzf --popup center,80% \
   --prompt="Project> " \
   --header="ctrl-u: containers  │  ctrl-p: projects" \
   --header-lines=1 \
