@@ -1,7 +1,0 @@
-cpu: 4
-memory: 8
-disk: 60
-vmType: vz
-rosetta: true
-mountType: virtiofs
-runtime: docker
