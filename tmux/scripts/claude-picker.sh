@@ -2,7 +2,7 @@
 # shellcheck source=/dev/null
 source "${XDG_CONFIG_HOME:-$HOME/.config}/bash/scripts/alias" 2>/dev/null
 source "${XDG_CONFIG_HOME:-$HOME/.config}/bash/scripts/fzf" 2>/dev/null
-# Popup picker for the "claude" session.
+# Popup picker for the "_agent" session.
 #   enter  -> open the selected window in a popup
 #   ctrl-o -> switch to the selected window (full view)
 #   ctrl-t -> spawn a new claude window in a popup
@@ -10,7 +10,7 @@ source "${XDG_CONFIG_HOME:-$HOME/.config}/bash/scripts/fzf" 2>/dev/null
 # Optional arg $1 = dir for new windows.
 set -uo pipefail
 
-SESSION="claude"
+SESSION="_agent"
 DIR="${1:-$PWD}"
 NEW="${XDG_CONFIG_HOME:-$HOME/.config}/tmux/scripts/claude-new.sh"
 

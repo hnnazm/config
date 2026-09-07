@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Create a new claude window in the dedicated "claude" session, in dir $1.
+# Create a new claude window in the dedicated "_agent" session, in dir $1.
 # $2 controls how the window is revealed: "switch" (default) or "popup".
 set -uo pipefail
 
-SESSION="claude"
+SESSION="_agent"
 DIR="${1:-$PWD}"
 ACTION="${2:-switch}"
 
