@@ -1,0 +1,15 @@
+{
+  "lastChangelogVersion": "0.84.2",
+  "theme": "catppuccin-latte",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-5.5",
+  "defaultThinkingLevel": "high",
+  "packages": [
+    "npm:catppuccin-pi@0.1.0",
+    "npm:@hnnazm/pi-vi"
+  ],
+  "quietStartup": true,
+  "enableInstallTelemetry": false,
+  "doubleEscapeAction": "none",
+  "tuiMode": "regular"
+}

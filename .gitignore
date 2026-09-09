@@ -11,6 +11,15 @@ local/
 **/hosts.yml
 gh/.config/gh/hosts.yml
 
+# Pi coding agent: keep shareable config/resources, ignore auth/runtime/cache
+pi/agent/auth.json
+pi/agent/trust.json
+pi/agent/sessions/
+pi/agent/npm/
+pi/agent/git/
+pi/agent/models-store.json
+pi/agent/*cache*
+
 # Machine-specific configs
 *.local
 *.local.*
