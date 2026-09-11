@@ -1,41 +1,35 @@
 [alias]
-	# Basic shortcuts
 	st = status
 	co = checkout
 	br = branch
-	ci = commit
 	cm = commit -m
 	ca = commit --amend
 	cane = commit --amend --no-edit
 
-	# Viewing history
 	lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
 	ll = log --pretty=format:'%C(yellow)%h%Cred%d %Creset%s%Cblue [%cn]' --decorate --numstat
 	last = log -1 HEAD --stat
-	hist = log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
+	unpushed = log @{upstream}..
+	incoming = log ..@{upstream}
 
-	# Diff shortcuts
 	df = diff
 	dc = diff --cached
 	dh = diff HEAD
 	dhr = "!f() { git diff \"${1:-HEAD~1}\"..\"${2:-HEAD}\"; }; f"
 	dhl = "!f() { git log -p \"${1:-HEAD~1}\"..\"${2:-HEAD}\"; }; f"
 	ds = diff --stat
+	prdiff = "!git diff \"$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD || echo @{upstream})\"..."
 
-	# Branch management
 	bra = branch -a
 	brd = branch -d
 	brD = branch -D
-	branches = branch -vv
 
-	# Stash shortcuts
 	sl = stash list
 	sa = stash apply
 	ss = stash save
 	sp = stash pop
 	sd = stash drop
 
-	# Working with remotes
 	pu = push
 	puf = push --force-with-lease
 	puu = push -u origin HEAD
@@ -44,7 +38,6 @@
 	fe = fetch
 	fea = fetch --all
 
-	# Quick add and commit
 	ac = !git add -A && git commit -m
 	acp = !git add -A && git commit -m \"$1\" && git push
 	save = !git add -A && git commit -m 'SAVEPOINT'
@@ -77,11 +70,13 @@
 
 	# Worktree
 	wt = worktree
-  wta = "!f() { git worktree add -b $1 ../$1 --track ${2:-origin/main}; }; f"
+  wta = worktree add
 	wtl = worktree list
 	wtr = worktree remove
 	wtm = worktree move
 	wtp = worktree prune
+
+	parent = "!f() { cur=$(git branch --show-current); best_branch=\"\"; best_ts=0; best_base=\"\"; for b in $(git for-each-ref --format=\"%(refname:short)\" refs/heads/ refs/remotes/origin/); do [ \"$b\" = \"$cur\" ] && continue; [ \"$b\" = \"origin/$cur\" ] && continue; base=$(git merge-base HEAD \"$b\" 2>/dev/null) || continue; ts=$(git show -s --format=%ct \"$base\" 2>/dev/null) || continue; if [ \"$ts\" -gt \"$best_ts\" ]; then best_ts=$ts; best_branch=$b; best_base=$base; fi; done; echo \"$cur likely branched off: $best_branch (merge-base $best_base)\"; }; f"
 
 [core]
 	excludesfile = ~/.config/git/ignore
