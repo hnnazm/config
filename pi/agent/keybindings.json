@@ -1,0 +1,4 @@
+{
+  "tui.select.up": ["ctrl+p", "up"],
+  "tui.select.down": ["ctrl+n", "down"]
+}
