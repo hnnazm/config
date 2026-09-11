@@ -1,11 +1,11 @@
 {
-  "lastChangelogVersion": "0.84.2",
+  "lastChangelogVersion": "0.85.1",
   "theme": "catppuccin-latte",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-5.5",
   "defaultThinkingLevel": "high",
   "packages": [
-    "npm:catppuccin-pi@0.1.0",
+    "npm:catppuccin-pi",
     "npm:@hnnazm/pi-vi"
   ],
   "quietStartup": true,
