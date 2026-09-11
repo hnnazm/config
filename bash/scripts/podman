@@ -11,3 +11,9 @@ _podman_sock=$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.P
 unset _podman_sock
 
 alias p='podman'
+
+if podman compose version &>/dev/null; then
+  alias pc='podman compose'
+fi
+
+complete -o default -F __start_podman p 2>/dev/null
