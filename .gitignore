@@ -23,6 +23,8 @@ pi/agent/*cache*
 # Machine-specific configs
 *.local
 *.local.*
+containers/podman/
+containers/podman-connections.json
 
 # DevPod runtime state
 devpod/contexts/
