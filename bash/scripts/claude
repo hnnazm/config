@@ -4,6 +4,8 @@ if ! _have claude; then
   return
 fi
 
+export CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME/claude"
+
 askr() {
   local dir="/tmp/claude-non-interactive"
   mkdir -p "$dir"

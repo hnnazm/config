@@ -1,3 +1,7 @@
 #!/usr/bin/env bash
 
+if ! _have pi; then
+  return
+fi
+
 export PI_CODING_AGENT_DIR="$XDG_CONFIG_HOME/pi/agent"
