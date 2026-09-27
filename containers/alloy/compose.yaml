@@ -1,0 +1,34 @@
+services:
+  alloy:
+    image: grafana/alloy:v1.10.2
+    container_name: x-alloy
+    restart: unless-stopped
+    userns_mode: keep-id
+    security_opt:
+      - label=disable
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+    volumes:
+      - ./config.alloy:/etc/alloy/config.alloy:ro
+      - ${XDG_DATA_HOME:-${HOME}/.local/share}/containers/alloy:/var/lib/alloy
+      - ${PODMAN_SOCKET_PATH:-/run/user/501/podman/podman.sock}:/var/run/docker.sock:ro
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.alloy.rule=Host(`alloy.localhost`)"
+      - "traefik.http.routers.alloy.entrypoints=web"
+      - "traefik.http.services.alloy.loadbalancer.server.port=12345"
+
+networks:
+  proxy:
+    external: true

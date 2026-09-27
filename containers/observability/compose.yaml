@@ -9,7 +9,7 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: admin
       GF_USERS_ALLOW_SIGN_UP: "false"
     volumes:
-      - grafana_data:/var/lib/grafana
+      - ${XDG_DATA_HOME:-${HOME}/.local/share}/containers/observability/grafana:/var/lib/grafana:U
       - ./grafana/provisioning/datasources/datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml:ro
     networks:
       - proxy
@@ -29,7 +29,7 @@ services:
       - "--web.enable-remote-write-receiver"
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - prometheus_data:/prometheus
+      - ${XDG_DATA_HOME:-${HOME}/.local/share}/containers/observability/prometheus:/prometheus:U
     networks:
       - proxy
     labels:
@@ -45,7 +45,7 @@ services:
     command: "-config.file=/etc/loki/config.yml"
     volumes:
       - ./loki/config.yml:/etc/loki/config.yml:ro
-      - loki_data:/loki
+      - ${XDG_DATA_HOME:-${HOME}/.local/share}/containers/observability/loki:/loki:U
     networks:
       - proxy
     labels:
@@ -61,7 +61,7 @@ services:
     command: "-config.file=/etc/tempo/config.yml"
     volumes:
       - ./tempo/config.yml:/etc/tempo/config.yml:ro
-      - tempo_data:/var/tempo
+      - ${XDG_DATA_HOME:-${HOME}/.local/share}/containers/observability/tempo:/var/tempo:U
     networks:
       - proxy
     labels:
@@ -73,9 +73,3 @@ services:
 networks:
   proxy:
     external: true
-
-volumes:
-  grafana_data:
-  prometheus_data:
-  loki_data:
-  tempo_data:
