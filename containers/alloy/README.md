@@ -1,50 +1,49 @@
-# Grafana Alloy
+# Grafana Alloy (local)
 
-This stack runs [Grafana Alloy](https://grafana.com/docs/alloy/) as the local
-observability agent. It sends container logs to Grafana Cloud Loki and
-container-engine-host metrics to Grafana Cloud Prometheus. It follows the
-repository's container conventions: it joins the external `proxy` network and
-is available through Traefik at [http://alloy.localhost](http://alloy.localhost).
+Alloy collects local Podman container logs and Podman-VM host metrics, accepts OTLP metrics/logs/traces, and writes them to the local observability stack.
 
-> On macOS, the `/proc`, `/sys`, and `/` mounts represent the Podman machine,
-> not macOS. Container logs are still collected from the Podman-compatible
-> socket used by the other stacks.
+## Start
 
-## Configure and start
-
-1. In Grafana Cloud, create an access-policy token with `metrics:write` and
-   `logs:write`, then copy the Prometheus and Loki connection details from the
-   **Send metrics** and **Send logs** instructions.
-2. Create an ignored local environment file and fill in the real values:
-
-   ```sh
-   cd containers/alloy
-   cp .env.example .env.local
-   $EDITOR .env.local
-   ```
-
-3. Ensure the shared Traefik network exists, then start Alloy:
-
-   ```sh
-   podman network exists proxy || podman network create proxy
-   podman compose --env-file .env.local up -d
-   ```
-
-4. Open `http://alloy.localhost` to inspect component health and the running
-   configuration. Follow its logs with `podman logs -f x-alloy`.
-
-`config.alloy` intentionally discovers every container exposed by
-`/var/run/docker.sock`. Containers need no individual labels to have their
-logs collected. The agent adds `job="containers"`, `environment="local"`, and
-the container name as Loki labels; avoid adding high-cardinality labels such
-as container IDs.
-
-## Validate configuration
-
-From this directory, check the Alloy syntax without starting the service:
+Start `containers/observability` first, then:
 
 ```sh
-podman run --rm \
-  -v "$PWD/config.alloy:/etc/alloy/config.alloy:ro" \
-  grafana/alloy:v1.10.2 fmt --test /etc/alloy/config.alloy
+cd containers/alloy
+podman compose up -d
+```
+
+If your rootless Podman socket is not `/run/user/501/podman/podman.sock`, set its path before starting:
+
+```sh
+export PODMAN_SOCKET_PATH="$(podman info --format '{{.Host.RemoteSocket.Path}}' | sed 's#^unix://##')"
+podman compose up -d
+```
+
+Open `http://alloy.localhost` for Alloy health.
+
+## Application identity
+
+Container applications must join the external `proxy` network. Label containers with stable identities:
+
+```yaml
+labels:
+  observability.project: my-project
+  observability.service: api
+```
+
+Alloy adds those as Loki `project` and `service` labels. Unlabeled containers are retained as `unassigned`.
+
+For OTLP applications, use `service.namespace` as the project and `service.name` as the service. Containers export to `http://alloy:4318`; native host applications export to `http://127.0.0.1:4318` with `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`.
+
+Prometheus represents this identity as `job="service.namespace/service.name"`.
+
+## AgentO11y
+
+The current AgentO11y process runs natively, so its stdout/stderr is not container-log-discovered. Configure its OTLP endpoint to Alloy's host endpoint above. When AgentO11y later runs as a container, join it to `proxy` and add the labels above; Alloy will collect its logs automatically.
+
+## Validate
+
+```sh
+bash verify-metrics.sh
+bash verify-traces.sh
+bash verify-project-logs.sh
 ```
