@@ -14,6 +14,8 @@ Volume=%t/podman/podman.sock:/var/run/docker.sock:ro
 Network=proxy
 Exec=--api.dashboard=true --providers.docker=true --providers.docker.exposedbydefault=false --providers.docker.network=proxy --entrypoints.web.address=:80
 Label=traefik.enable=true
+Label=observability.project=platform
+Label=observability.service=traefik
 Label=traefik.http.routers.dashboard.rule=Host(`traefik.localhost`)
 Label=traefik.http.routers.dashboard.entrypoints=web
 Label=traefik.http.routers.dashboard.service=api@internal
