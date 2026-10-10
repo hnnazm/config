@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-
-if ! _have codex; then
-  return
-fi
-
-export CODEX_HOME="$XDG_CONFIG_HOME/codex"

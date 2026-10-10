@@ -50,13 +50,11 @@ scripts=(
   "${BASHDOTDIR}/scripts/curl"
   "${BASHDOTDIR}/scripts/copilot"
   "${BASHDOTDIR}/scripts/claude"
-  "${BASHDOTDIR}/scripts/codex"
   "${BASHDOTDIR}/scripts/opencode"
   "${BASHDOTDIR}/scripts/cdtemp"
   "${BASHDOTDIR}/scripts/bitwarden"
   "${BASHDOTDIR}/scripts/neovim"
   "${BASHDOTDIR}/scripts/gitlab"
-  "${BASHDOTDIR}/scripts/pi"
   "${BASHDOTDIR}/scripts/chrome"
 )
 
