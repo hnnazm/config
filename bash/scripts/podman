@@ -10,6 +10,10 @@ _podman_sock=$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.P
 [[ -n "$_podman_sock" ]] && export DOCKER_HOST="unix://${_podman_sock}"
 unset _podman_sock
 
+# Testcontainers' Ryuk does not work reliably with rootless Podman.
+# export TESTCONTAINERS_RYUK_CONTAINER_PRIVILEGED=true
+export TESTCONTAINERS_RYUK_DISABLED=true
+
 alias p='podman'
 
 if podman compose version &>/dev/null; then
