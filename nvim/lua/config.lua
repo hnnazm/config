@@ -56,41 +56,6 @@ require("lazy").setup({
     end
   },
   {
-    "nvim-tree/nvim-tree.lua",
-    dependencies = {
-      "nvim-tree/nvim-web-devicons"
-    },
-    config = function()
-      vim.g.loaded_netrw       = 1
-      vim.g.loaded_netrwPlugin = 1
-
-      require("nvim-tree").setup({
-        sort = {
-          sorter = "case_sensitive",
-        },
-        view = {
-          side = "right",
-          width = 40,
-        },
-        renderer = {
-          group_empty = true,
-        },
-        filters = {
-          dotfiles = true,
-        },
-      })
-
-      local function open_nvim_tree()
-        require("nvim-tree.api").tree.open()
-      end
-
-      vim.api.nvim_create_autocmd({ "VimEnter" }, { callback = open_nvim_tree })
-    end,
-    keys = {
-      { "<Leader>f", "<Cmd> NvimTreeToggle<CR>", desc = "Open file tree" },
-    }
-  },
-  {
     "ibhagwan/fzf-lua",
     dependencies = {
       "nvim-tree/nvim-web-devicons",
