@@ -103,6 +103,7 @@ XDG_CONFIG_HOME="$ROOT" "$REAL_TMUX" -L "$SOCKET" -f "$ROOT/tmux/tmux.conf" \
 binding="$("$REAL_TMUX" -L "$SOCKET" list-keys -T prefix | grep -E '^bind-key.* A ' || true)"
 [[ "$binding" == *'new-pane'* ]] || fail 'Prefix-A must create a pane'
 [[ "$binding" == *'-CDO '* ]] || fail 'Prefix-A pane must be modal and dismissible'
+[[ "$binding" == *'move-pane -P centre'* ]] || fail 'Prefix-A modal must be centred'
 [[ "$binding" == *'agent-navigator.sh'* ]] || fail 'Prefix-A must run the agent navigator'
 
 printf 'PASS: agent navigator behavior'
