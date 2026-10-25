@@ -4,8 +4,8 @@ source "${XDG_CONFIG_HOME:-$HOME/.config}/bash/scripts/fzf" 2>/dev/null
 # Navigate to a pane in any session's _agent window.
 set -uo pipefail
 
-agents="$(tmux list-panes -a \
-  -F '#{session_name}\t#{window_index}\t#{window_name}\t#{pane_index}\t#{pane_modal_flag}\t#{pane_current_command}\t#{pane_current_path}' \
+format=$'#{session_name}\t#{window_index}\t#{window_name}\t#{pane_index}\t#{pane_modal_flag}\t#{pane_current_command}\t#{pane_current_path}'
+agents="$(tmux list-panes -a -F "$format" \
   | awk -F '\t' '$3 == "_agent" && $5 != "1" {printf "%s:%s.%s\t%s\t%s\t%s\t%s\t%s\n", $1, $2, $4, $1, $2, $3, $6, $7}')"
 
 if [[ -z "$agents" ]]; then

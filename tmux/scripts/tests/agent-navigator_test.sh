@@ -42,10 +42,17 @@ case "$1" in
     if [[ -n "${TMUX_PANES:-}" ]]; then
       cat "$TMUX_PANES"
     else
-      printf 'work\t1\t_agent\t0\t0\tclaude\t/work\n'
-      printf 'ops\t2\t_agent\t1\t0\tpi\t/ops\n'
-      printf 'work\t3\tproject\t0\t0\tnvim\t/work\n'
-      printf 'work\t1\t_agent\t1\t1\tagent-navigator\t/work\n'
+      if [[ "$*" == *$'\t'* ]]; then
+        printf 'work\t1\t_agent\t0\t0\tclaude\t/work\n'
+        printf 'ops\t2\t_agent\t1\t0\tpi\t/ops\n'
+        printf 'work\t3\tproject\t0\t0\tnvim\t/work\n'
+        printf 'work\t1\t_agent\t1\t1\tagent-navigator\t/work\n'
+      else
+        printf 'work\\t1\\t_agent\\t0\\t0\\tclaude\\t/work\n'
+        printf 'ops\\t2\\t_agent\\t1\\t0\\tpi\\t/ops\n'
+        printf 'work\\t3\\tproject\\t0\\t0\\tnvim\\t/work\n'
+        printf 'work\\t1\\t_agent\\t1\\t1\\tagent-navigator\\t/work\n'
+      fi
     fi
     ;;
 esac
