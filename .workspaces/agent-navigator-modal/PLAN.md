@@ -60,4 +60,3 @@ One atomic commit after phase acceptance, containing the navigator, test, isolat
   - `tmux source-file "$HOME/.config/tmux/tmux.conf"` followed by `tmux list-keys -T prefix | grep -F agent-navigator`
 - `shellcheck` is not installed, so it was not run.
 - Implementation commit: `694649a [tmux] add modal agent navigator`.
-- Plan record commit: pending.
