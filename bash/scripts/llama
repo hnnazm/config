@@ -1,0 +1,12 @@
+# Local llama.cpp router and Pi connection.
+if [[ -r "$XDG_CONFIG_HOME/llama/router.conf" ]]; then
+  source "$XDG_CONFIG_HOME/llama/router.conf"
+  export LLAMA_BASE_URL="http://${LLAMA_ROUTER_HOST}:${LLAMA_ROUTER_PORT}"
+
+  llama_router() {
+    llama-server --models-dir "$LLAMA_ROUTER_MODELS_DIR" \
+      --host "$LLAMA_ROUTER_HOST" --port "$LLAMA_ROUTER_PORT" \
+      --models-max "$LLAMA_ROUTER_MAX_MODELS" -c "$LLAMA_ROUTER_CONTEXT" \
+      -ngl 999 --jinja "$@"
+  }
+fi
