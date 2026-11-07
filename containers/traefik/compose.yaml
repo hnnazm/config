@@ -3,6 +3,10 @@ services:
     image: traefik:v3.3
     container_name: x-traefik
     restart: unless-stopped
+    # The rootless Podman API socket is not container-labeled on SELinux hosts.
+    # Match SecurityLabelDisable=true in traefik.container; do not relabel the socket.
+    security_opt:
+      - label=disable
     command:
       - "--api.dashboard=true"
       - "--providers.docker=true"
