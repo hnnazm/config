@@ -3,16 +3,29 @@ services:
     image: ghcr.io/ggml-org/llama.cpp:server
     container_name: x-llama-server
     restart: unless-stopped
+    # The selected Kev-4B Q8 and Qwen3 Coder Q4 pair may remain resident.
+    # Keep 8 GiB of unified memory reserved for macOS and foreground work.
     command:
-      - -m
-      - /models/Qwen3.6-35B-A3B-UD-Q6_K.gguf
+      - --models-preset
+      - /models.ini
+      - --models-max
+      - "2"
+      - --models-memory-margin
+      - "8192"
       - -ngl
       - "999"
       - -fa
       - "on"
-      - --no-mmap
-      - -c
-      - "65536"
+      - -ctk
+      - q8_0
+      - -ctv
+      - q8_0
+      - -np
+      - "1"
+      - -t
+      - "8"
+      - -tb
+      - "8"
       - --jinja
       - --host
       - 0.0.0.0
@@ -20,7 +33,7 @@ services:
       - "8080"
     volumes:
       - /Users/hannan.azmi/.config/local/share/llama/models:/models:ro
-      - /Users/hannan.azmi/.config/llama/llama.conf:/config/llama.conf:ro
+      - ./models.ini:/models.ini:ro
     networks:
       - proxy
     labels:
