@@ -71,7 +71,7 @@ nnoremap <C-w><C-e> :tab split<CR>
 nnoremap <C-x>t :tabclose<CR>
 nnoremap <C-x>b :bp<CR>:bd #<CR>
 
-nnoremap <Leader>o :<C-u>find 
+nnoremap <Leader>of :<C-u>find 
 nnoremap <Leader>i :<C-u>buffer 
 
 vnoremap p "_dP

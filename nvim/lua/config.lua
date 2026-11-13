@@ -19,6 +19,15 @@ vim.opt.titlestring = "%t %m"
 vim.opt.titlelen = 70
 
 vim.api.nvim_create_autocmd("FileType", {
+  pattern = "markdown",
+  callback = function(args)
+    vim.keymap.set("n", "<leader>om", function()
+      vim.fn.jobstart({ "open", "-a", "Obsidian", vim.fn.expand("%:p") }, { detach = true })
+    end, { buffer = args.buf, desc = "Open current file with Obsidian" })
+  end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
   callback = function()
     if pcall(vim.treesitter.start) then
       vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
