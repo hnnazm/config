@@ -4,7 +4,11 @@ if [[ -r "$XDG_CONFIG_HOME/llama/router.conf" ]]; then
   export LLAMA_BASE_URL="http://${LLAMA_ROUTER_HOST}:${LLAMA_ROUTER_PORT}"
 
   llama_router() {
-    llama-server --models-preset "$LLAMA_ROUTER_PRESET" \
+    local -a model_source=(--models-dir "$LLAMA_ROUTER_MODELS_DIR")
+    if [[ -r "$LLAMA_ROUTER_PRESET" ]]; then
+      model_source=(--models-preset "$LLAMA_ROUTER_PRESET")
+    fi
+    llama serve "${model_source[@]}" \
       --host "$LLAMA_ROUTER_HOST" --port "$LLAMA_ROUTER_PORT" \
       --models-max "$LLAMA_ROUTER_MAX_MODELS" \
       --models-memory-margin "$LLAMA_ROUTER_MEMORY_MARGIN_MIB" \
