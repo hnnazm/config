@@ -35,6 +35,7 @@ _have() {
 scripts=(
   "${BASHDOTDIR}/bashrc"
   "${BASHDOTDIR}/scripts/homebrew"
+  "${BASHDOTDIR}/scripts/llama"
   "${BASHDOTDIR}/scripts/prompt"
   "${BASHDOTDIR}/scripts/starship"
   "${BASHDOTDIR}/scripts/alias"
