@@ -7,6 +7,6 @@ if tmux has-session -t "=$SESSION" 2>/dev/null; then
   exit 0
 fi
 
-tmux new-session -d -s "$SESSION" -n "router" -c "$HOME"
-tmux send-keys -t "$SESSION" "llama_router" Enter
+tmux new-session -d -s "$SESSION" -n "router" -c "$HOME" \
+  bash -lc 'llama_router' || exit 1
 tmux display-message "llama_router started in background (session: $SESSION)"
