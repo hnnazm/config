@@ -118,3 +118,6 @@
 [push]
 	default = simple
 	followTags = true
+[user]
+	email = git@a3s.simplelogin.com
+	name = hnnazm
