@@ -51,3 +51,8 @@ desktop.ini
 
 # Logs
 *.log
+
+# Machine-specific (local state)
+containers/enable-rosetta
+llama/models.user.ini
+containers/postgres/pgpass
