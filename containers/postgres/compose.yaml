@@ -1,4 +1,18 @@
 services:
+  postgres:
+    image: postgres:17
+    container_name: x-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - proxy
+
   pgadmin:
     image: dpage/pgadmin4
     container_name: x-pgadmin4
@@ -8,10 +22,14 @@ services:
       PGADMIN_CONFIG_SERVER_MODE: 'False'
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
       PGADMIN_CONFIG_UPGRADE_CHECK_ENABLED: 'False'
+      PGADMIN_SERVER_JSON_FILE: /pgadmin4/servers.json
+      PGADMIN_REPLACE_SERVERS_ON_STARTUP: 'True'
     ports:
       - "54321:80"
     volumes:
-      - pgadmin_data:/var/lib/pgadmin
+      - ${XDG_DATA_HOME}/containers/pgadmin:/var/lib/pgadmin
+      - ./servers.json:/pgadmin4/servers.json:ro
+      - ./pgpass:/var/lib/pgadmin/pgpass:ro
     networks:
       - proxy
     labels:
@@ -25,4 +43,4 @@ networks:
     external: true
 
 volumes:
-  pgadmin_data:
+  postgres_data:
