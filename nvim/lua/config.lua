@@ -57,7 +57,8 @@ require("lazy").setup({
     name = "catppuccin",
     priority = 1000,
     opts = {
-      flavour = "latte",
+      flavour = "auto",
+      background = { light = "latte", dark = "mocha" },
     },
     config = function(_, opts)
       require("catppuccin").setup(opts)
