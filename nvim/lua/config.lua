@@ -102,6 +102,26 @@ require("lazy").setup({
     },
   },
   {
+    "ggml-org/llama.vim",
+    init = function()
+      vim.g.llama_config = {
+        endpoint_fim = "http://127.0.0.1:8080/infill",
+        endpoint_inst = "http://127.0.0.1:8080/v1/chat/completions",
+        model_fim = "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M",
+        model_inst = "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M",
+        keymap_fim_trigger = "<C-g>",
+        keymap_fim_accept_full = "<C-y>",
+        keymap_fim_accept_line = "<C-l>",
+        keymap_fim_next = "",
+        keymap_fim_prev = "",
+        keymap_inst_accept = "<C-y>",
+        keymap_inst_cancel = "<C-c>",
+        show_info = false,
+        auto_fim = false,
+      }
+    end,
+  },
+  {
     "nvim-treesitter/nvim-treesitter",
     branch = "main",
     lazy = false,
