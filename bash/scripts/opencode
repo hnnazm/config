@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-
-if ! _have opencode; then
-  return
-fi
-
-export OPENCODE_CONFIG_DIR="$XDG_CONFIG_HOME/opencode"

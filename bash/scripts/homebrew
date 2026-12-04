@@ -1,12 +1,7 @@
 #!/usr/bin/env bash
 
-brewpath="/opt/homebrew/bin/brew"
-
-[[ ! -x "$brewpath" ]] && return 2>/dev/null
-
-export HOMEBREW_NO_AUTO_UPDATE=1
-
-eval "$("$brewpath" shellenv)"
+# PATH and HOMEBREW_* are exported by profile; this only loads completions.
+[[ -z "$HOMEBREW_PREFIX" ]] && return
 
 if [[ -r "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh" ]]; then
   source "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh"

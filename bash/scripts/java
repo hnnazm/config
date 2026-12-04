@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-
-javapath="${HOMEBREW_PREFIX}/opt/openjdk/bin"
-
-[[ ! -d "$javapath" ]] && return 2>/dev/null
-
-export PATH="${javapath}:$PATH"
-export JAVA_HOME="${HOMEBREW_PREFIX}/opt/openjdk/libexec/openjdk.jdk/Contents/Home"
-

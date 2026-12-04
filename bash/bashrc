@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+# Interactive shell setup: aliases, functions, prompt, completions, shell
+# options. None of this is inherited, so every interactive shell (login or
+# not) runs it. Exported environment belongs in profile.
+
 test -e /etc/bashrc && source /etc/bashrc
 
 case $- in
@@ -12,3 +16,43 @@ set -o vi
 shopt -s checkwinsize
 shopt -s histappend
 shopt -s autocd
+
+HISTCONTROL=ignoreboth
+HISTSIZE=10000
+
+_have() {
+  command -v "$1" >/dev/null 2>&1
+}
+
+scripts=(
+  "${BASHDOTDIR}/scripts/homebrew"
+  "${BASHDOTDIR}/scripts/llama"
+  "${BASHDOTDIR}/scripts/prompt"
+  "${BASHDOTDIR}/scripts/starship"
+  "${BASHDOTDIR}/scripts/alias"
+  "${BASHDOTDIR}/scripts/env"
+  "${BASHDOTDIR}/scripts/ripgrep"
+  "${BASHDOTDIR}/scripts/fzf"
+  "${BASHDOTDIR}/scripts/extract"
+  "${BASHDOTDIR}/scripts/podman"
+  "${BASHDOTDIR}/scripts/kubernetes"
+  "${BASHDOTDIR}/scripts/nvm"
+  "${BASHDOTDIR}/scripts/go"
+  "${BASHDOTDIR}/scripts/curl"
+  "${BASHDOTDIR}/scripts/copilot"
+  "${BASHDOTDIR}/scripts/claude"
+  "${BASHDOTDIR}/scripts/cdtemp"
+  "${BASHDOTDIR}/scripts/bitwarden"
+  "${BASHDOTDIR}/scripts/neovim"
+  "${BASHDOTDIR}/scripts/gitlab"
+  "${BASHDOTDIR}/scripts/chrome"
+)
+
+for file in "${scripts[@]}"; do
+  if [[ -e "${file}" ]]; then
+    source "$file"
+  else
+    echo "File not found: ${file}"
+  fi
+done
+unset file scripts

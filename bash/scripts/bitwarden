@@ -1,12 +1,5 @@
 #!/usr/bin/env bash
 
-# Provided by the desktop app, independent of the CLI.
-_bw_ssh_agent="$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
-if [ -S "$_bw_ssh_agent" ]; then
-  export SSH_AUTH_SOCK="$_bw_ssh_agent"
-fi
-unset _bw_ssh_agent
-
 if ! _have bw; then
   return
 fi

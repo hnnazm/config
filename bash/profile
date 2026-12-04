@@ -1,4 +1,8 @@
-#!/usr/bin/env bash
+# Login shell setup: exported environment, set once and inherited by every
+# child process. Interactive-only setup (aliases, functions, prompt,
+# completions) belongs in bashrc, which is sourced at the end.
+#
+# ~/.profile is also read by sh, so keep this file POSIX.
 
 export LANG=en_US.UTF-8
 
@@ -6,63 +10,60 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$XDG_CONFIG_HOME/local/share"
 export XDG_CACHE_HOME="$XDG_CONFIG_HOME/cache"
 
-export EDITOR=vim
-export VISUAL=vim
+export BASHDOTDIR="$XDG_CONFIG_HOME/bash"
 
 export PAGER=less
 
-export BASHDOTDIR="$XDG_CONFIG_HOME/bash"
-export KEYTIMEOUT=1
-
-export HISTCONTROL=ignoreboth
-export HISTSIZE=10000                   # Maximum events for internal history
-export SAVEHIST=10000                   # Maximum events in history file
-
+# Homebrew goes first: the checks below need its bin dir on PATH.
+if [ -x /opt/homebrew/bin/brew ]; then
+  export HOMEBREW_NO_AUTO_UPDATE=1
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
 
 #export PATH="$PATH:/usr/local/sbin"
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/go/bin:$PATH"
 export PATH="$PATH:/usr/local/go/bin"
-#export PATH="$PATH:/usr/local/opt/openjdk/bin"
+
+if [ -n "$HOMEBREW_PREFIX" ] && [ -d "$HOMEBREW_PREFIX/opt/openjdk/bin" ]; then
+  export PATH="$HOMEBREW_PREFIX/opt/openjdk/bin:$PATH"
+  export JAVA_HOME="$HOMEBREW_PREFIX/opt/openjdk/libexec/openjdk.jdk/Contents/Home"
+fi
 
 export CDPATH="$CDPATH:$XDG_CONFIG_HOME"
 export CDPATH="$CDPATH:~/workspaces"
 export CDPATH="$CDPATH:~"
 
-_have() {
-  command -v "$1" >/dev/null 2>&1
-}
+if command -v nvim >/dev/null 2>&1; then
+  export EDITOR=nvim
+else
+  export EDITOR=vim
+fi
+export VISUAL=vim
 
-scripts=(
-  "${BASHDOTDIR}/bashrc"
-  "${BASHDOTDIR}/scripts/homebrew"
-  "${BASHDOTDIR}/scripts/llama"
-  "${BASHDOTDIR}/scripts/prompt"
-  "${BASHDOTDIR}/scripts/starship"
-  "${BASHDOTDIR}/scripts/alias"
-  "${BASHDOTDIR}/scripts/env"
-  "${BASHDOTDIR}/scripts/ripgrep"
-  "${BASHDOTDIR}/scripts/fzf"
-  "${BASHDOTDIR}/scripts/extract"
-  "${BASHDOTDIR}/scripts/podman"
-  "${BASHDOTDIR}/scripts/kubernetes"
-  "${BASHDOTDIR}/scripts/nvm"
-  "${BASHDOTDIR}/scripts/go"
-  "${BASHDOTDIR}/scripts/java"
-  "${BASHDOTDIR}/scripts/curl"
-  "${BASHDOTDIR}/scripts/copilot"
-  "${BASHDOTDIR}/scripts/claude"
-  "${BASHDOTDIR}/scripts/opencode"
-  "${BASHDOTDIR}/scripts/cdtemp"
-  "${BASHDOTDIR}/scripts/bitwarden"
-  "${BASHDOTDIR}/scripts/neovim"
-  "${BASHDOTDIR}/scripts/gitlab"
-  "${BASHDOTDIR}/scripts/chrome"
-)
+if command -v podman >/dev/null 2>&1; then
+  # podman compose's docker-compose provider guesses the wrong API forwarding
+  # socket path on macOS; point DOCKER_HOST at the real one so it connects.
+  _podman_sock=$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}' 2>/dev/null)
+  [ -n "$_podman_sock" ] && export DOCKER_HOST="unix://${_podman_sock}"
+  unset _podman_sock
 
-for file in "${scripts[@]}"; do
-  if [[ -e "${file}" ]]; then
-    source "$file"
-  else
-    echo "File not found: ${file}"
-  fi
-done
+  # Testcontainers' Ryuk does not work reliably with rootless Podman.
+  # export TESTCONTAINERS_RYUK_CONTAINER_PRIVILEGED=true
+  export TESTCONTAINERS_RYUK_DISABLED=true
+fi
+
+# Bitwarden's SSH agent, provided by the desktop app, independent of the CLI.
+_bw_ssh_agent="$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
+[ -S "$_bw_ssh_agent" ] && export SSH_AUTH_SOCK="$_bw_ssh_agent"
+unset _bw_ssh_agent
+
+if command -v opencode >/dev/null 2>&1; then
+  export OPENCODE_CONFIG_DIR="$XDG_CONFIG_HOME/opencode"
+fi
+
+# A login shell doesn't read bashrc on its own.
+if [ -n "$BASH_VERSION" ]; then
+  case $- in
+    *i*) . "$BASHDOTDIR/bashrc" ;;
+  esac
+fi

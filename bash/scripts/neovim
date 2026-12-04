@@ -9,8 +9,6 @@ if ! _have nvim; then
   return
 fi
 
-export EDITOR=nvim
-
 ADDR="${NVIMR_ADDR:-127.0.0.1}"
 START="${NVIMR_START_PORT:-9000}"
 END="${NVIMR_END_PORT:-9999}"

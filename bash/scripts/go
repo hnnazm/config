@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-export PATH="~/.local/bin:~/go/bin:$PATH"
-
 if ! _have go; then
   return
 fi
