@@ -296,6 +296,14 @@ require("lazy").setup({
   },
   {
     "nvim-java/nvim-java",
+    -- Also declared in nvim-java's lazy.lua, but lazy.nvim only applies that
+    -- through its package cache, which goes stale when nvim runs with a
+    -- different XDG_DATA_HOME.
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+      "mfussenegger/nvim-dap",
+      "JavaHello/spring-boot.nvim",
+    },
     config = function()
       require('java').setup()
       vim.lsp.enable('jdtls')
