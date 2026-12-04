@@ -24,6 +24,7 @@ pi/agent/*cache*
 *.local
 *.local.*
 containers/podman/
+containers/auth.json
 containers/podman-connections.json
 
 # DevPod runtime state
