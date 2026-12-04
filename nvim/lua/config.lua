@@ -325,6 +325,12 @@ require("lazy").setup({
       "JavaHello/spring-boot.nvim",
     },
     config = function()
+      -- trust the macOS keychain (e.g. Cloudflare Gateway CA) in LSP JVMs
+      vim.env.JAVA_TOOL_OPTIONS = table.concat({
+        vim.env.JAVA_TOOL_OPTIONS or '',
+        '-Djavax.net.ssl.trustStoreType=KeychainStore',
+        '-Djavax.net.ssl.trustStore=NONE',
+      }, ' ')
       require('java').setup()
       vim.lsp.enable('jdtls')
     end,
