@@ -27,10 +27,6 @@ containers/podman/
 containers/auth.json
 containers/podman-connections.json
 
-# DevPod runtime state
-devpod/contexts/
-devpod/agent/
-
 # Lock files
 *.lock
 **/*.lock

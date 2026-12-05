@@ -26,7 +26,7 @@ CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 BACKUP_DIR="$CONFIG_HOME/.sync-backups/install-$(date +%Y%m%d-%H%M%S)"
 
 # Directories linked into $CONFIG_HOME as a whole.
-DIRS=(bash containers devpod fzf ghostty git k9s llama nvim starship tmux)
+DIRS=(bash containers fzf ghostty git k9s llama nvim starship tmux)
 
 # Home dotfiles: "<path under $HOME>:<path under repo>".
 # Login shells (e.g. Ghostty's `bash --login`) read ~/.profile, which sources bashrc.
