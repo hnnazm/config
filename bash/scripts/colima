@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-
-if ! _have colima; then
-  return
-fi
-
-export DOCKER_HOST="unix://${HOME}/.config/colima/default/docker.sock"
