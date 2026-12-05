@@ -1,0 +1,1 @@
+-- Rex config. See `rex config --help`; reload with `rex config reload`.
