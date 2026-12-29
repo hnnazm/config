@@ -1,0 +1,97 @@
+# Linked to $XDG_CONFIG_HOME/homebrew/Brewfile, which `brew bundle --global` reads.
+#
+#   brew bundle check   --global --verbose --no-upgrade   what is missing
+#   brew bundle install --global --no-upgrade             install what is missing
+#   brew bundle cleanup --global                          list what is undeclared, then prompt to uninstall it
+
+# Taps
+tap "agavra/tap"
+tap "anomalyco/tap"
+tap "atlassian/acli"
+tap "grafana/grafana"
+tap "hashicorp/tap"
+
+# Shell and terminal
+brew "bash"
+brew "bash-completion@2"
+brew "bat"
+brew "fd"
+brew "fzf"
+brew "ripgrep"
+brew "starship"
+brew "superfile"
+brew "tmux"
+brew "tree"
+brew "watch"
+cask "font-jetbrains-mono"
+cask "ghostty"
+
+# Network
+brew "curl"
+brew "nmap"
+brew "openssh"
+
+# Git and review
+brew "git"
+brew "git-filter-repo"
+brew "glab"
+brew "agavra/tap/tuicr", trusted: true
+cask "git-credential-manager"
+
+# Editors
+brew "neovim"
+brew "tree-sitter"
+brew "tree-sitter-cli"
+
+# Languages and build tools
+brew "go"
+brew "gobject-introspection"
+brew "maven"
+brew "meson"
+brew "node"
+brew "openjdk@17"
+brew "openjdk@21"
+brew "python@3.14"
+brew "rust"
+brew "uv"
+npm "pnpm"
+
+# Java inspection
+brew "cfr-decompiler"
+brew "sonar-scanner"
+
+# Containers and Kubernetes
+brew "helm"
+brew "kubernetes-cli"
+brew "podman"
+brew "podman-compose"
+brew "podman-tui"
+cask "podman-desktop", args: { appdir: "~/Applications" }
+
+# Cloud and infrastructure
+brew "ansible"
+brew "awscli"
+brew "okta-aws-cli"
+brew "saml2aws"
+brew "hashicorp/tap/terraform", trusted: true
+
+# API, messaging and load testing
+brew "k6"
+cask "postman", args: { appdir: "~/Applications" }
+
+# AI
+brew "llama.cpp"
+brew "anomalyco/tap/opencode", trusted: true
+brew "grafana/grafana/agento11y", trusted: true
+cask "claude", args: { appdir: "~/Applications" }
+cask "llama-app", args: { appdir: "~/Applications" }
+cask "pi-roam", args: { appdir: "~/Applications" }
+
+# Productivity
+brew "bitwarden-cli"
+brew "poppler"
+brew "atlassian/acli/acli", trusted: true
+cask "figma", args: { appdir: "~/Applications" }
+cask "obsidian", args: { appdir: "~/Applications" }
+cask "slack", args: { appdir: "~/Applications" }
+cask "termius", args: { appdir: "~/Applications" }

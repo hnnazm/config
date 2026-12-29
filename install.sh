@@ -28,6 +28,10 @@ BACKUP_DIR="$CONFIG_HOME/.sync-backups/install-$(date +%Y%m%d-%H%M%S)"
 # Directories linked into $CONFIG_HOME as a whole.
 DIRS=(bash containers fzf ghostty git k9s llama nvim rex starship tmux)
 
+# Files linked individually, because their directory also holds machine-local state
+# (Homebrew writes trust.json next to the Brewfile).
+FILES=(homebrew/Brewfile)
+
 # Home dotfiles: "<path under $HOME>:<path under repo>".
 # Login shells (e.g. Ghostty's `bash --login`) read ~/.profile, which sources bashrc.
 HOME_LINKS=(
@@ -104,6 +108,10 @@ fi
 
 for name in "${DIRS[@]}"; do
   link "$DOTFILES_DIR/$name" "$CONFIG_HOME/$name"
+done
+
+for file in "${FILES[@]}"; do
+  link "$DOTFILES_DIR/$file" "$CONFIG_HOME/$file"
 done
 
 for entry in "${HOME_LINKS[@]}"; do
