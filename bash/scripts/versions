@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+
+# Switch the current shell between Homebrew's versioned formulae. New login
+# shells start from the defaults: the linked node, and JAVA_HOME from profile.
+[[ -z "$HOMEBREW_PREFIX" ]] && return
+
+# _use_keg <formula> [version]: put that version's bin dir first on PATH, in
+# place of any other version of the same formula.
+_use_keg() {
+  local formula="$1" keg="$1${2:+@$2}" entry path=""
+  local bin="$HOMEBREW_PREFIX/opt/$keg/bin"
+  local -a entries
+
+  if [[ ! -d "$bin" ]]; then
+    echo "$keg is not installed" >&2
+    return 1
+  fi
+
+  IFS=: read -ra entries <<<"$PATH"
+  for entry in "${entries[@]}"; do
+    case "$entry" in
+      "$HOMEBREW_PREFIX/opt/$formula/bin" | "$HOMEBREW_PREFIX/opt/$formula@"*/bin) ;;
+      *) path+=":$entry" ;;
+    esac
+  done
+  export PATH="$bin$path"
+}
+
+# usage: usenode [major]
+usenode() {
+  _use_keg node "$1" && node -v
+}
+
+# usage: jdk [major]
+jdk() {
+  _use_keg openjdk "$1" || return
+  export JAVA_HOME="$HOMEBREW_PREFIX/opt/openjdk${1:+@$1}/libexec/openjdk.jdk/Contents/Home"
+  java -version
+}

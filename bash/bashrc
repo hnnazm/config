@@ -36,7 +36,7 @@ scripts=(
   "${BASHDOTDIR}/scripts/extract"
   "${BASHDOTDIR}/scripts/podman"
   "${BASHDOTDIR}/scripts/kubernetes"
-  "${BASHDOTDIR}/scripts/nvm"
+  "${BASHDOTDIR}/scripts/versions"
   "${BASHDOTDIR}/scripts/go"
   "${BASHDOTDIR}/scripts/curl"
   "${BASHDOTDIR}/scripts/copilot"
